@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Master Tasks</title>
+
+<style>
+
+    
+/* ================= GENERAL ================= */
+* {
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+section {
+  margin: 40px 0;
+}
+.box {
+  padding: 15px;
+  margin: 10px 0;
+}
+
+/* ================= TASK 1 ================= */
+/* Universal selector used above */
+ div { margin-bottom: 10px; }        /*   Element selector */
+.border-class { border-right: 2px dashed red; }  /* Class selector */
+#border-id { border-bottom: 3px dotted blue; }   /* ID selector */
+
+.border-top { border-top: 1px solid black; }
+.border-all {
+  border-top: 1px solid black;
+  border-right: 2px solid red;
+  border-bottom: 3px solid blue;
+  border-left: 2px solid orange;
+}
+
+/* ================= TASK 2 ================= */
+.hover-box {
+  width: 150px;
+  height: 150px;
+  background: #0d6efd;
+  transition: all 0.5s ease;
+}
+.hover-box:hover {
+  background: crimson;
+  transform: scale(1.2) translateX(20px);
+}
+
+/* ================= TASK 3 ================= */
+.pseudo p::first-letter {
+  font-size: 40px;
+  color: red;
+}
+.pseudo p::first-line {
+  font-weight: bold;
+}
+.pseudo p::before {
+  content: "👉 ";
+}
+.pseudo p::after {
+  content: " ✔";
+}
+.pseudo p::selection {
+  background: red;
+  color: white;
+}
+
+/* ================= TASK 4 ================= */
+.block{display: block; width: 60px; height:50px;  background: lightblue; text-align: center;}
+.inline { display: inline; background: lightblue; }
+.inline-block { display: inline-block; width: 120px; background: lightblue; }
+.none { display: none; }
+
+.relative { position: relative; left: 20px; background:lightblue; }
+.absolute-container { position: relative; height: 100px; background: #eee; }
+.absolute { position: absolute; right: 10px; top: 10px; background: pink; }
+.fixed { position: fixed; bottom: 10px; right: 10px; background: black; color: white; padding: 5px; }
+.sticky { position: sticky ; top: 0px; background: purple; color: white; }
+
+/* ================= TASK 5 ================= */
+.img-box {
+  width: 200px;
+  overflow: hidden;
+}
+.img-box img {
+  width: 100%;
+  transition: transform 0.5s;
+}
+.img-box:hover img {
+  transform: scale(1.3);
+}
+.hide-on-hover:hover {
+  visibility: hidden;
+}
+
+/* ================= TASK 6 ================= */
+.custom-list {
+  list-style-type: square;
+  list-style-position: inside;
+  list-style-image: url("https://via.placeholder.com/15");
+}
+.cursor div {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+.pointer { cursor: pointer; }
+.move { cursor: move; }
+.wait { cursor: wait; }
+.notallowed { cursor: not-allowed; }
+.text { cursor: text; }
+.help { cursor: help; }
+.zoomin { cursor: zoom-in; }
+.zoomout { cursor: zoom-out; }
+
+/* ================= TASK 7 ================= */
+.custom-btn {
+  background: black;
+  color: white;
+  padding: 10px 20px;
+  display: inline-block;
+}
+.colors div { padding: 10px; }
+.hex { background: #ff5733; }
+.rgb { background: rgb(0,200,100); }
+.rgba { background: rgba(0,0,255,0.5); }
+.hsl { background: hsl(200,70%,50%); }
+.hsla { background: hsla(300,70%,50%,0.5); }
+.name { background: gold; }
+
+/* Show text with: */
+
+.text-size{font-size:26px;}
+.text-family{font-family:'courier name ',monospace;}
+.text-style{font-style:italic;}
+.text-weight{font-weight: 700;}
+.text-variant{font-variant: small-caps;}
+
+/* ================= TASK 8 ================= */
+.shadow-box {
+  width: 200px;
+  height: 100px;
+  box-shadow: 5px 5px 10px gray;
+}
+h2{ text-shadow: 2px 2px 5px red; } 
+.linear { background: linear-gradient(to right, red, yellow); height: 80px; }
+.radial { background: radial-gradient(circle, blue, white); height: 80px; }
+
+.units p:nth-child(1){ font-size: 20px; }
+.units p:nth-child(2){ font-size: 1.5em; }
+.units p:nth-child(3){ font-size: 1.5rem; }
+.units p:nth-child(4){ font-size: 5mm; }
+.units p:nth-child(5){ font-size: 0.5cm; }
+.units p:nth-child(6){ font-size: 0.3in; }
+.units p:nth-child(7){ font-size: 14pt; }
+
+/* ================= TASK 9 ================= */
+ .flex {
+  display: flex;
+  gap: 10px;
+}
+.flex div, .grid div {
+  background: lightcoral;
+  padding: 10px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+} 
+/* .flex-start{justify-content: flex-start;}
+.flex-end{justify-content: flex-end;}
+.flex-center{justify-content: center;}
+.space-between{justify-content: space-between;}
+.space-around{justify-content: space-around;}
+.space-evenly{justify-content: space-evenly;}  */
+
+/* justify-content */
+
+.flex-start{
+    justify-content: flex-start;
+}
+.flex-end{
+    justify-content: flex-end;
+}
+.flex-center{
+    justify-content: center;
+}
+.space-between{
+    justify-content: space-between;
+}
+.space-around{
+    justify-content: space-around;
+}
+.space-evenly{
+    justify-content: space-evenly;
+}
+/* .grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    background: lightblue;
+    padding: 10px;
+}
+.grid div{
+    background: lightblue;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}  */
+/* ================= TASK 10 ================= */
+.rotate-hover:hover {
+  transform: rotate(45deg);
+  transition: 0.5s;
+}
+.transforms div {
+  transform: translate(10px,10px) rotate(10deg) scale(1.1) skew(5deg,5deg);
+}
+@keyframes moveRotate {
+  from { transform: translateX(0) rotate(0); }
+  to { transform: translateX(200px) rotate(360deg); }
+}
+.animate {
+  width: 50px;
+  height: 50px;
+  background: red;
+  animation: moveRotate 3s linear infinite;
+}
+.cube {
+  width: 80px;
+  height: 80px;
+  background: blue;
+  transform: rotateX(45deg) rotateY(45deg);
+}
+.z1 { z-index: 1; position: relative; background: yellow; }
+.z2 { z-index: 2; position: relative; background: orange; margin-top: -20px; }
+
+/* ================= TASK 11 ================= */
+.columns {
+  column-count: 3;
+  column-gap: 20px;
+}
+.hyphen {
+  hyphens: auto;
+}
+
+/* ================= TASK 12 ================= */
+.product img { width: 100%; }
+</style>
+</head>
+
+<body class="container">
+
+<h1 class="text-center my-4">CSS Practical Tasks</h1>
+
+<!-- TASK 1 -->
+ <h1>Task 1</h1>
+<section>
+<div class="border-top box">Div 1</div>
+<div class="border-class box">Div 2</div>
+<div id="border-id" class="box">Div 3</div>
+<div class="border-all box">Div 4</div>
+</section>
+
+<!-- TASK 2 -->
+<h1>Task 2</h1>
+<section>
+<div class="hover-box"></div>
+<a href="instagram.com" class="me-3">Visited Link</a>
+<br>
+<a href="facebook.com">Active Link</a>
+</section>
+
+<!-- TASK 3 -->
+ <h1>Task 3</h1>
+<section class="pseudo">
+<p>This paragraph demonstrates all pseudo elements together.</p>
+</section>
+
+<!-- TASK 4 -->
+ <h1>Task 4</h1>
+<section>
+<span class="block">Bolock</span>
+<span class="inline box">Inline</span>
+<span class="inline-block box">Inline-Block</span>
+<div class="none">Hidden</div>
+<div class="relative box">Relative</div>
+<div class="absolute-container">
+  <div class="absolute box">Absolute</div>
+</div>
+<div class="sticky box">Sticky</div>
+<div class="fixed">Fixed</div>
+</section>
+
+<!-- TASK 5 -->
+ <h1>Task 5</h1>
+<section>
+<div class="img-box">
+<img src="https://via.placeholder.com/200">
+</div>
+<img class="hide-on-hover" src="https://via.placeholder.com/100">
+<img src="https://via.placeholder.com/100">
+<img src="https://via.placeholder.com/100">
+</section>
+
+<!-- TASK 6 -->
+ <h1>Task 6</h1>
+<section>
+<ul class="custom-list">
+<li>One</li><li>Two</li><li>Three</li>
+</ul>
+<div class="cursor">
+<div class="pointer">Pointer</div>
+<div class="move">Move</div>
+<div class="wait">Wait</div>
+<div class="notallowed">Not Allowed</div>
+<div class="text">Text</div>
+<div class="help">Help</div>
+<div class="zoomin">Zoom In</div>
+<div class="zoomout">Zoom Out</div>
+</div>
+</section>
+
+<!-- TASK 7 -->
+ <h1>Task 7</h1>
+<section class="colors">
+<div class="custom-btn">Custom Button</div>
+<div class="hex">Hex</div>
+<div class="rgb">RGB</div>
+<div class="rgba">RGBA</div>
+<div class="hsl">HSL</div>
+<div class="hsla">HSLA</div>
+<div class="name">Color Name</div>
+<!-- Show text with: -->
+<p class="text-size">Different font-size</p>
+<p class="text-family">Different font-family</p>
+<p class="text-style"erent>font-style</p>
+<p class="text-weight">font-weight</p>
+<p class="text-variant">font-variant</p>
+
+</section>
+
+<!-- TASK 8 -->
+ <h1>Task 8</h1>
+<section>
+<div class="shadow-box"></div>
+<h2 class="text-shadow">text-shadow</h2>
+<div class="linear"></div>
+<div class="radial"></div>
+<div class="units">
+<p>px</p><p>em</p><p>rem</p><p>mm</p><p>cm</p><p>in</p><p>pt</p>
+</div>
+</section>
+
+<!-- TASK 9 -->
+ <h1>Task 9</h1>
+<section>
+<div class="flex justify-content-between">
+    <h1>flex</h1>
+<div>1</div><div>2</div><div>3</div>
+</div>
+<h1>Grid View</h1>
+<div class="grid mt-3">
+<div>A</div><div>B</div><div>C</div>
+</div>
+</section>
+<!-- <div class ="flex-start"></div>
+<div class ="flex-end"></div>
+<div class ="flex-center"></div>
+<div class ="space-between"></div>
+<div class ="space-around"></div>
+<div class ="space-evenly"></div>   -->
+
+<h5>Flex Section</h5>
+<div class ="flex flex-start">
+    <div>Flex Start</div>
+</div>
+<div class ="flex-end">
+    <div>Flex End</div>
+</div>
+<div class ="flex-center">
+    <div>Center</div>
+</div>
+<div class ="space-between">
+    <div>space-between</div>
+</div>
+<div class ="space-around">
+    <div>space-around</div>
+</div>
+<div class ="space-evenly">
+    <div>space-evenly</div>
+</div> 
+
+<!-- Grid View -->
+<!-- <h5 class="mt-4">Grid View</h5>
+<div class="grid">
+    <div>Grid-1</div>
+    <div>Grid-2</div>
+    <div>Grid-3</div>
+    <div>Grid-4</div>
+    <div>Grid-5</div>
+</div> -->
+
+<!-- TASK 10 -->
+<h1>Task 10</h1>
+<section>
+<div class="rotate-hover box">Rotate</div>
+<div class="animate"></div>
+<div class="cube"></div>
+<div class="z1 box">Z-Index 1</div>
+<div class="z2 box">Z-Index 2</div>
+</section>
+
+<!-- TASK 11 -->
+ <!-- <h1>Task 11</h1>
+<section class="columns hyphen">
+This text demonstrates CSS columns and hyphenation automatically breaking long-words-responsively.
+</section> -->
+
+<!-- TASK 12 -->
+<!-- <h1>Task 12</h1>
+<section class="row">
+<div class="col-lg-4 col-md-6 col-12 product">
+<img src="https://via.placeholder.com/200">
+<h5>Product 1</h5>
+<p>$10</p>
+<button class="btn btn-primary">Buy</button>
+</div>
+<div class="col-lg-4 col-md-6 col-12 product">
+<img src="https://via.placeholder.com/200">
+<h5>Product 2</h5>
+<p>$20</p>
+<button class="btn btn-primary">Buy</button>
+</div>
+<div class="col-lg-4 col-md-6 col-12 product">
+<img src="https://via.placeholder.com/200">
+<h5>Product 3</h5>
+<p>$30</p>
+<button class="btn btn-primary">Buy</button>
+</div>
+</section> -->
+
+</body>
+</html>

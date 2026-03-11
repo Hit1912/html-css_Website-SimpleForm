@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Tasks Demo </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { padding: 20px; background: #f4f4f4; color: #000; }
+        h1 { text-align: center; margin-bottom: 40px; }
+        h2 { margin-top: 30px; padding: 8px 15px; border-radius: 6px; font-size: 18px; background: #b8b3b3; }
+
+        .box { padding: 10px; margin: 8px 0; border-radius: 6px; font-weight: 500; }
+
+        /* Borders */
+        .top { border-top: 1px solid black; width: 90%; }
+        .right { border-right: 10px dashed rgb(238, 39, 39); width: 90%; }
+            .bottom { border-bottom: 10px dotted rgb(196, 151, 5); width: 90%; }
+            .left { border-left: 10px double rgb(124, 12, 199); width: 90%; }
+
+        /* Hover */
+        .hover { width: 150px; height: 80px; background: #ccc; transition: 0.3s; }
+        .hover:hover { transform: scale(1.1); }
+
+        /* Anchor */
+        a { text-decoration: none; }
+
+        /* Pseudo elements */
+    
+        p::before { content: "→ "; }
+        p::after { content: " ✔"; }
+        p::selection { background: #aaa; color: #fff; }
+
+        /* Display */
+        .inline { display: inline; }
+        .inline-block { display: inline-block; width: 120px; height: 40px; text-align: center; line-height: 40px; }
+        .flex { display: flex; gap: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+        .flex div, .grid div { padding: 10px; text-align: center; border-radius: 6px; border: 1px solid #999; }
+
+        /* Position */
+        .relative { position: relative; height: 80px; background: #eee; }
+        .absolute { position: absolute; top: 5px; right: 5px; padding: 5px; }
+        .fixed { position: fixed; bottom: 10px; right: 10px; padding: 5px 12px; border-radius: 20px; }
+        .sticky { position: sticky; top: 0; padding: 5px; }
+
+        /* Image hover */
+        .img-box { width: 150px; overflow: hidden; border-radius: 10px; }
+        .img-box img { width: 100%; transition: 0.3s; }
+        .img-box:hover img { transform: scale(1.2); }
+
+        /* List */
+        ul { list-style: square inside; }
+
+        /* Visibility */
+        .hide { visibility: hidden; }
+
+        /* Cursor */
+        .pointer, .move, .text, .wait, .help, .not, .zoom, .progress {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 6px;
+            border: 1px solid #999;
+        }
+        .pointer { cursor: pointer; }
+        .move { cursor: move; }
+        .text { cursor: text; }
+        .wait { cursor: wait; }
+        .help { cursor: help; }
+        .not { cursor: not-allowed; }
+        .zoom { cursor: zoom-in; }
+        .progress { cursor: progress; }
+
+        /* Button */
+        .btn-div { padding: 8px 18px; display: inline-block; border-radius: 25px; border: 1px solid #999; }
+
+
+        /* Filters */
+        .blur { filter: blur(3px); }
+        .bright { filter: brightness(150%); }
+        .gray { filter: grayscale(100%); }
+        .sepia { filter: sepia(100%); }
+        .contrast { filter: contrast(200%); }
+        .hue { filter: hue-rotate(90deg); }
+        .shadow { filter: drop-shadow(5px 5px 5px #000); }
+        .saturate { filter: saturate(200%); }
+
+        /* Shadow */
+        .box-shadow { box-shadow: 5px 5px 10px #999; }
+        .text-shadow { text-shadow: 2px 2px 5px #999; }
+
+        /* Gradient */
+        .linear { height: 60px; background: #ccc; }
+        .radial { height: 60px; background: #eee; }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Tasks</h1>  
+
+    <h2>1. Borders</h2>
+    <div class="box top">Top</div>
+    <div class="box right">Right</div>
+    <div class="box bottom">Bottom</div>
+    <div class="box left">Left</div>
+
+    <h2>2. Hover</h2>
+    <div class="hover"></div>
+
+    <h2>3. Anchor</h2>
+    <a href="#" >Click Link</a>
+
+    <h2>4. Pseudo Element</h2>
+    <p>Select this paragraph text</p>
+
+    <h2>5. Display</h2>
+    <h1 class="inline">Inline H1</h1>
+    <div class="inline-block">Inline-block</div>
+
+    <div class="flex">
+        <div>A</div>
+        <div>B</div>
+    </div>
+
+    <div class="grid">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+    </div>
+
+    <h2>6. Position</h2>
+    <div class="sticky">Sticky</div>
+    <div class="relative">
+        Relative
+        <div class="absolute">Absolute</div>
+    </div>
+    <div class="fixed">Fixed</div>
+
+    <h2>7. Image Hover</h2>
+    <div class="img-box">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=300">
+    </div>
+
+    <h2>8. List</h2>
+    <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+    <h2>9. Visibility</h2>
+    <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=120">
+    <img class="hide" src="https://images.unsplash.com/photo-1507149833265-60c372daea22?w=120">
+
+    <h2>10. Cursor</h2>
+    <div class="pointer">Pointer</div>
+    <div class="move">Move</div>
+    <div class="text">Text</div>
+    <div class="wait">Wait</div>
+    <div class="help">Help</div>
+    <div class="not">Not Allowed</div>
+    <div class="zoom">Zoom</div>
+    <div class="progress">Progress</div>
+
+    <h2>11. Button</h2>
+    <div class="btn-div">Button</div>
+
+    <h2>12. Filters</h2>
+    <img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+    <img class="blur" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+    <img class="bright" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+    <img class="gray" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+    <img class="sepia" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+    <img class="contrast" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+    <img class="hue" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+    <img class="shadow" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+    <img class="saturate" src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?w=120">
+
+    <h2>13. Colors</h2>
+    <div class="box hex">HEX</div>
+    <div class="box rgb">RGB</div>
+    <div class="box rgba">RGBA</div>
+    <div class="box hsl">HSL</div>
+    <div class="box hsla">HSLA</div>
+    <div class="box name">Name</div>
+
+    <h2>15. Shadow</h2>
+    <div class="box box-shadow">Box Shadow</div>
+    <h1 class="text-shadow">Text Shadow</h1>
+
+    <h2>16. Gradient</h2>
+    <div class="linear"></div>
+    <div class="radial"></div>
+
+    <h2>17. Text</h2>
+    <p class="font1">Normal</p>
+    <p class="font2">Big Bold</p>
+    <p class="font3">Styled Text</p>
+
+    <h2>18. Library</h2>
+    <i class="fa fa-star"></i>
+
+</body>
+</html>

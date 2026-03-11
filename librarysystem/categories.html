@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Categories - Library Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: #3498db;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #3498db;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        
+        nav ul li a.active {
+            color: #3498db;
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #3498db;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section for Categories Page */
+        .categories-hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+        
+        .categories-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .categories-hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .categories-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 2rem;
+        }
+        
+        .breadcrumb li {
+            margin: 0 10px;
+        }
+        
+        .breadcrumb li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb li a:hover {
+            color: #3498db;
+        }
+        
+        .breadcrumb li i {
+            margin: 0 5px;
+        }
+        
+        /* Main Content Sections */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background-color: #3498db;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Category Filter */
+        .category-filter {
+            background-color: #f1f5f9;
+            padding: 2rem 0;
+        }
+        
+        .filter-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filter-search {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .filter-search input {
+            border: none;
+            outline: none;
+            padding: 0.5rem;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .filter-search i {
+            color: #666;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-btn:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-header {
+            padding: 2rem;
+            text-align: center;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .category-icon {
+            font-size: 3.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        
+        .category-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .category-count {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .category-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .category-body p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-features li {
+            margin-bottom: 0.5rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-features li i {
+            color: #3498db;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .category-footer {
+            padding: 0 1.5rem 1.5rem;
+            margin-top: auto;
+        }
+        
+        .view-books-btn {
+            display: block;
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .view-books-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Popular Books Section */
+        .popular-books {
+            background-color: #f1f5f9;
+        }
+        
+        .books-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .book-cover {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .book-card:hover .book-cover img {
+            transform: scale(1.05);
+        }
+        
+        .book-info {
+            padding: 1.2rem;
+        }
+        
+        .book-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            height: 3rem;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .book-category {
+            display: inline-block;
+            background-color: #f1f5f9;
+            color: #3498db;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            padding: 2rem;
+        }
+        
+        .stat-item i {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #3498db;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #3498db;
+        }
+        
+        .footer-column p {
+            margin-bottom: 1.5rem;
+            color: #bbb;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3498db;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #3498db;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .categories-hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #2c3e50;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 0.8rem 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .categories-hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-search {
+                max-width: 100%;
+            }
+            
+            .filter-options {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .categories-hero {
+                padding: 4rem 0;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <h1>Library<span>Hub</span></h1>
+            </div>
+            
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="categories.html" class="active">Book Categories</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section for Categories Page -->
+    <section class="categories-hero">
+        <div class="container">
+            <div class="categories-hero-content">
+                <h2>Book Categories</h2>
+                <p>Explore our extensive collection organized by category to find exactly what you're looking for.</p>
+                
+                <ul class="breadcrumb">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><i class="fas fa-chevron-right"></i></li>
+                    <li>Book Categories</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter Section -->
+    <section class="category-filter">
+        <div class="container">
+            <div class="filter-container">
+                <div class="filter-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="categorySearch" placeholder="Search categories...">
+                </div>
+                
+                <div class="filter-options">
+                    <button class="filter-btn active" data-filter="all">All Categories</button>
+                    <button class="filter-btn" data-filter="popular">Most Popular</button>
+                    <button class="filter-btn" data-filter="largest">Largest Collections</button>
+                    <button class="filter-btn" data-filter="digital">Digital Available</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Categories Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Browse By Category</h2>
+                <p>Discover books across various genres and subjects. Each category contains thousands of titles to explore.</p>
+            </div>
+            
+            <div class="categories-grid" id="categoriesContainer">
+                <!-- Category 1: Fiction -->
+                <div class="category-card" data-category="popular digital">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Fiction</h3>
+                        <span class="category-count">8,500+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Explore imaginative stories, novels, and literary works from classic to contemporary authors.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> Novels & Short Stories</li>
+                            <li><i class="fas fa-check"></i> Literary Classics</li>
+                            <li><i class="fas fa-check"></i> Contemporary Fiction</li>
+                            <li><i class="fas fa-check"></i> Award-Winning Titles</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse Fiction Books</a>
+                    </div>
+                </div>
+                
+                <!-- Category 2: Science & Technology -->
+                <div class="category-card" data-category="largest digital">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3>Science & Technology</h3>
+                        <span class="category-count">7,200+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Discover books on physics, chemistry, biology, engineering, computer science and emerging technologies.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> Computer Science</li>
+                            <li><i class="fas fa-check"></i> Engineering</li>
+                            <li><i class="fas fa-check"></i> Biology & Life Sciences</li>
+                            <li><i class="fas fa-check"></i> Physics & Chemistry</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse Science Books</a>
+                    </div>
+                </div>
+                
+                <!-- Category 3: History -->
+                <div class="category-card" data-category="popular">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>History</h3>
+                        <span class="category-count">6,800+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Historical accounts, biographies, cultural studies and world history from ancient to modern times.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> World History</li>
+                            <li><i class="fas fa-check"></i> Biographies</li>
+                            <li><i class="fas fa-check"></i> Cultural Studies</li>
+                            <li><i class="fas fa-check"></i> Historical Analysis</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse History Books</a>
+                    </div>
+                </div>
+                
+                <!-- Category 4: Health & Medicine -->
+                <div class="category-card" data-category="digital">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Health & Medicine</h3>
+                        <span class="category-count">5,500+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Medical textbooks, healthcare guides, wellness books, and biomedical research materials.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> Medical Textbooks</li>
+                            <li><i class="fas fa-check"></i> Healthcare Guides</li>
+                            <li><i class="fas fa-check"></i> Wellness & Nutrition</li>
+                            <li><i class="fas fa-check"></i> Biomedical Research</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse Health Books</a>
+                    </div>
+                </div>
+                
+                <!-- Category 5: Education -->
+                <div class="category-card" data-category="largest">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Education</h3>
+                        <span class="category-count">4,900+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Teaching resources, educational theory, pedagogy, and academic development materials.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> Teaching Resources</li>
+                            <li><i class="fas fa-check"></i> Educational Theory</li>
+                            <li><i class="fas fa-check"></i> Pedagogy</li>
+                            <li><i class="fas fa-check"></i> Academic Development</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse Education Books</a>
+                    </div>
+                </div>
+                
+                <!-- Category 6: Arts & Creativity -->
+                <div class="category-card" data-category="popular digital">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3>Arts & Creativity</h3>
+                        <span class="category-count">4,200+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Books on visual arts, music, photography, design, architecture, and creative expression.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> Visual Arts</li>
+                            <li><i class="fas fa-check"></i> Music & Performance</li>
+                            <li><i class="fas fa-check"></i> Photography</li>
+                            <li><i class="fas fa-check"></i> Design & Architecture</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse Arts Books</a>
+                    </div>
+                </div>
+                
+                <!-- Category 7: Business & Economics -->
+                <div class="category-card" data-category="digital">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Business & Economics</h3>
+                        <span class="category-count">5,100+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Resources on management, finance, entrepreneurship, marketing, and economic theory.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> Management & Leadership</li>
+                            <li><i class="fas fa-check"></i> Finance & Accounting</li>
+                            <li><i class="fas fa-check"></i> Entrepreneurship</li>
+                            <li><i class="fas fa-check"></i> Marketing & Sales</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse Business Books</a>
+                    </div>
+                </div>
+                
+                <!-- Category 8: Children & Young Adult -->
+                <div class="category-card" data-category="popular largest">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h3>Children & Young Adult</h3>
+                        <span class="category-count">6,300+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Books for children, teens, and young adults including picture books, middle grade, and YA novels.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> Picture Books</li>
+                            <li><i class="fas fa-check"></i> Middle Grade</li>
+                            <li><i class="fas fa-check"></i> Young Adult Novels</li>
+                            <li><i class="fas fa-check"></i> Educational Books</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse Children's Books</a>
+                    </div>
+                </div>
+                
+                <!-- Category 9: Philosophy & Religion -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Philosophy & Religion</h3>
+                        <span class="category-count">3,800+ Books</span>
+                    </div>
+                    <div class="category-body">
+                        <p>Works on philosophical thought, religious studies, spirituality, and ethical discussions.</p>
+                        <ul class="category-features">
+                            <li><i class="fas fa-check"></i> Philosophical Thought</li>
+                            <li><i class="fas fa-check"></i> Religious Studies</li>
+                            <li><i class="fas fa-check"></i> Spirituality</li>
+                            <li><i class="fas fa-check"></i> Ethics & Morality</li>
+                        </ul>
+                    </div>
+                    <div class="category-footer">
+                        <a href="#" class="view-books-btn">Browse Philosophy Books</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Books Section -->
+    <section class="popular-books">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Books by Category</h2>
+                <p>Check out some of the most borrowed and highly rated books across our categories.</p>
+            </div>
+            
+            <div class="books-slider">
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Cover">
+                    </div>
+                    <div class="book-info">
+                        <h4>The Midnight Library</h4>
+                        <p class="book-author">Matt Haig</p>
+                        <span class="book-category">Fiction</span>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Cover">
+                    </div>
+                    <div class="book-info">
+                        <h4>Sapiens: A Brief History of Humankind</h4>
+                        <p class="book-author">Yuval Noah Harari</p>
+                        <span class="book-category">History</span>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Cover">
+                    </div>
+                    <div class="book-info">
+                        <h4>The Immortal Life of Henrietta Lacks</h4>
+                        <p class="book-author">Rebecca Skloot</p>
+                        <span class="book-category">Science</span>
+                    </div>
+                </div>
+                
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Book Cover">
+                    </div>
+                    <div class="book-info">
+                        <h4>Atomic Habits</h4>
+                        <p class="book-author">James Clear</p>
+                        <span class="book-category">Self-Help</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Collection Statistics</h2>
+                <p style="color: rgba(255,255,255,0.8);">Our growing collection across all categories</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-book"></i>
+                    <h3 id="totalBooks">50,000+</h3>
+                    <p>Total Books</p>
+                </div>
+                
+                <div class="stat-item">
+                    <i class="fas fa-list"></i>
+                    <h3>12</h3>
+                    <p>Main Categories</p>
+                </div>
+                
+                <div class="stat-item">
+                    <i class="fas fa-laptop"></i>
+                    <h3 id="digitalBooks">12,000+</h3>
+                    <p>Digital Books</p>
+                </div>
+                
+                <div class="stat-item">
+                    <i class="fas fa-user-plus"></i>
+                    <h3 id="newBooks">2,500+</h3>
+                    <p>New Books This Year</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>LibraryHub</h3>
+                    <p>Your gateway to knowledge and learning resources. We provide access to a vast collection of books, digital materials, and research tools for our community.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="categories.html">Book Categories</a></li>
+                        <li><a href="collection.html">Collection</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Book Borrowing</a></li>
+                        <li><a href="#">Online Reservations</a></li>
+                        <li><a href="#">Research Assistance</a></li>
+                        <li><a href="#">Digital Resources</a></li>
+                        <li><a href="#">Study Rooms</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Library Hours</h3>
+                    <ul class="footer-links">
+                        <li>Monday - Friday: 8:00 AM - 9:00 PM</li>
+                        <li>Saturday: 9:00 AM - 6:00 PM</li>
+                        <li>Sunday: 10:00 AM - 4:00 PM</li>
+                        <li>Holidays: 10:00 AM - 2:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 LibraryHub - Library Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+<!-- 
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenu');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show');
+            });
+        });
+        
+        // Category Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const categoryCards = document.querySelectorAll('.category-card');
+        const categorySearch = document.getElementById('categorySearch');
+        
+        // Filter by button click
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                // Show all cards if 'all' is selected
+                if (filterValue === 'all') {
+                    categoryCards.forEach(card => {
+                        card.style.display = 'flex';
+                    });
+                } else {
+                    // Show only cards with matching filter
+                    categoryCards.forEach(card => {
+                        const cardFilters = card.getAttribute('data-category');
+                        if (cardFilters && cardFilters.includes(filterValue)) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+        
+        // Search functionality
+        categorySearch.addEventListener('input', () => {
+            const searchTerm = categorySearch.value.toLowerCase();
+            
+            categoryCards.forEach(card => {
+                const categoryName = card.querySelector('h3').textContent.toLowerCase();
+                const categoryDesc = card.querySelector('p').textContent.toLowerCase();
+                
+                if (categoryName.includes(searchTerm) || categoryDesc.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // View books button functionality
+        const viewButtons = document.querySelectorAll('.view-books-btn');
+        viewButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const categoryName = button.closest('.category-card').querySelector('h3').textContent;
+                alert(`Loading books from the "${categoryName}" category...`);
+                // In a real application, this would redirect to the category page
+            });
+        });
+        
+        // Animate stats counter
+        function animateStats() {
+            const statsSection = document.querySelector('.stats-section');
+            const statItems = document.querySelectorAll('.stat-item h3');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        statItems.forEach(stat => {
+                            const text = stat.textContent;
+                            if (text.includes('+')) {
+                                const target = parseInt(text);
+                                let current = 0;
+                                const increment = target / 50;
+                                const timer = setInterval(() => {
+                                    current += increment;
+                                    if (current >= target) {
+                                        stat.textContent = target.toLocaleString() + '+';
+                                        clearInterval(timer);
+                                    } else {
+                                        stat.textContent = Math.floor(current).toLocaleString();
+                                    }
+                                }, 30);
+                            }
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(statsSection);
+        }
+        
+        // Initialize stats animation when page loads
+        document.addEventListener('DOMContentLoaded', animateStats);
+    </script> -->
+</body>
+</html>
